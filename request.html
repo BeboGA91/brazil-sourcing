@@ -1,0 +1,1275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brazil Sourcing Request</title>
+    <style>
+      :root {
+        --paper: #f7f5ef;
+        --ink: #171717;
+        --muted: #6f726f;
+        --line: #d8d4ca;
+        --panel: #ffffff;
+        --coal: #202327;
+        --green: #186a4a;
+        --blue: #22577a;
+        --red: #b5413f;
+        --yellow: #d9a441;
+        --shadow: 0 18px 48px rgba(23, 23, 23, 0.12);
+        --display: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", Helvetica, Arial, sans-serif;
+        --text: "Aptos", "Segoe UI Variable Text", "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: light;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background:
+          linear-gradient(90deg, rgba(32, 35, 39, 0.05) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(32, 35, 39, 0.04) 1px, transparent 1px),
+          var(--paper);
+        background-size: 44px 44px;
+        font-family: var(--text);
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        content: "";
+        background:
+          linear-gradient(110deg, transparent 0 35%, rgba(24, 106, 74, 0.08) 44%, transparent 52%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(247, 245, 239, 0));
+        animation: scan 8s ease-in-out infinite alternate;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0.9rem 0.95rem;
+        background: #fff;
+        color: var(--ink);
+        outline: none;
+        transition: border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 4px rgba(24, 106, 74, 0.12);
+      }
+
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 32px));
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 0 0 36px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 72px;
+        margin-bottom: 26px;
+        border-bottom: 1px solid rgba(23, 23, 23, 0.09);
+        background: rgba(247, 245, 239, 0.9);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 750;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        border-radius: 8px;
+        padding: 9px 11px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 750;
+      }
+
+      .nav-links a:hover {
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3px;
+        padding: 4px;
+        border: 1px solid var(--ink);
+        background: var(--panel);
+      }
+
+      .mark span {
+        background: var(--ink);
+      }
+
+      .mark span:nth-child(2) {
+        background: var(--green);
+      }
+
+      .mark span:nth-child(3) {
+        background: var(--yellow);
+      }
+
+      .lang {
+        display: flex;
+        gap: 8px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .lang button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 0;
+        border-radius: 999px;
+        padding: 8px 12px;
+        background: transparent;
+        color: var(--muted);
+      }
+
+      .lang button.active {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .flag {
+        position: relative;
+        width: 22px;
+        height: 15px;
+        overflow: hidden;
+        border-radius: 2px;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+      }
+
+      .flag-us {
+        background: repeating-linear-gradient(
+          to bottom,
+          #b22234 0 1.15px,
+          #fff 1.15px 2.3px
+        );
+      }
+
+      .flag-us::before {
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 9px;
+        height: 8px;
+        content: "";
+        background: #3c3b6e;
+      }
+
+      .flag-br {
+        background: #009b3a;
+      }
+
+      .flag-br::before {
+        position: absolute;
+        inset: 3px 4px;
+        content: "";
+        background: #ffdf00;
+        transform: rotate(45deg);
+      }
+
+      .flag-br::after {
+        position: absolute;
+        inset: 4px 8px;
+        content: "";
+        border-radius: 999px;
+        background: #002776;
+      }
+
+      .stage {
+        display: grid;
+        grid-template-columns: 0.82fr 1.18fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      .intro {
+        position: sticky;
+        top: 22px;
+        min-height: 560px;
+        padding: 34px;
+        color: #fff;
+        background:
+          linear-gradient(rgba(23, 23, 23, 0.62), rgba(23, 23, 23, 0.72)),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23202327'/%3E%3Cpath d='M120 660h960v36H120zM180 556h820v32H180zM120 456h960v30H120z' fill='%23d9a441' fill-opacity='.38'/%3E%3Cpath d='M150 210h260v170H150zM470 160h380v220H470zM900 240h150v140H900z' fill='%23f7f5ef' fill-opacity='.18'/%3E%3Cpath d='M120 696h960v46H120z' fill='%23186a4a' fill-opacity='.55'/%3E%3Ccircle cx='760' cy='515' r='150' fill='%23fff' fill-opacity='.06'/%3E%3Cpath d='M190 616h180M430 616h180M670 616h180M910 616h120' stroke='%23fff' stroke-opacity='.42' stroke-width='10'/%3E%3C/svg%3E");
+        background-size: cover;
+        background-position: center;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .intro::after {
+        position: absolute;
+        inset: auto 0 0;
+        height: 5px;
+        content: "";
+        background: linear-gradient(90deg, var(--green), var(--yellow), var(--red), var(--blue));
+        animation: pulseLine 2200ms ease-in-out infinite;
+      }
+
+      .eyebrow {
+        margin: 0 0 16px;
+        color: #f2d288;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0 0 18px;
+        font-size: 3rem;
+        line-height: 1.02;
+        letter-spacing: 0;
+        font-family: var(--display);
+      }
+
+      h2,
+      h3 {
+        font-family: var(--display);
+        letter-spacing: 0;
+      }
+
+      .lead {
+        max-width: 34rem;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.84);
+        font-size: 1.03rem;
+        line-height: 1.6;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 34px;
+      }
+
+      .metric {
+        padding: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+      }
+
+      .metric strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 1.42rem;
+      }
+
+      .metric span {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.82rem;
+      }
+
+      .workspace {
+        min-height: 640px;
+      }
+
+      .flow-note {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .flow-note span {
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 750;
+      }
+
+      .screen {
+        display: none;
+        animation: enter 380ms ease both;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      .screen-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .screen-head h2 {
+        margin: 0;
+        font-size: 2rem;
+        line-height: 1.15;
+        letter-spacing: 0;
+      }
+
+      .screen-head p {
+        max-width: 34rem;
+        margin: 8px 0 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .progress {
+        min-width: 150px;
+        padding-top: 8px;
+        text-align: right;
+      }
+
+      .progress span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .progress-bar {
+        height: 7px;
+        margin-top: 8px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #e2ded5;
+      }
+
+      .progress-bar i {
+        display: block;
+        height: 100%;
+        width: var(--pct, 14%);
+        background: linear-gradient(90deg, var(--green), var(--yellow));
+        transition: width 280ms ease;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .service-card {
+        position: relative;
+        min-height: 170px;
+        padding: 20px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.9);
+        text-align: left;
+        box-shadow: 0 10px 30px rgba(23, 23, 23, 0.06);
+        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      .service-card::before {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 5px;
+        content: "";
+        background: var(--accent, var(--green));
+        transform: scaleY(0.24);
+        transform-origin: bottom;
+        transition: transform 220ms ease;
+      }
+
+      .service-card:hover,
+      .service-card:focus-visible {
+        border-color: var(--accent, var(--green));
+        box-shadow: 0 22px 46px rgba(23, 23, 23, 0.12);
+        transform: translateY(-3px);
+      }
+
+      .service-card:hover::before,
+      .service-card:focus-visible::before {
+        transform: scaleY(1);
+      }
+
+      .service-card .number {
+        display: inline-flex;
+        margin-bottom: 22px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .service-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.18rem;
+        line-height: 1.25;
+      }
+
+      .service-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .form-panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 10px 30px rgba(23, 23, 23, 0.06);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 18px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      .field label,
+      .group-label {
+        color: #34383b;
+        font-size: 0.9rem;
+        font-weight: 750;
+      }
+
+      .upload {
+        display: grid;
+        place-items: center;
+        min-height: 128px;
+        border: 1px dashed #aaa49a;
+        border-radius: 8px;
+        background: #fbfaf7;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .segmented {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .segmented button {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        background: #fff;
+        color: var(--muted);
+      }
+
+      .segmented button.active {
+        border-color: var(--green);
+        background: #eaf4ef;
+        color: var(--green);
+      }
+
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 18px 18px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        border: 0;
+        border-radius: 8px;
+        padding: 0 18px;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 780;
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      }
+
+      .button:hover {
+        box-shadow: var(--shadow);
+        transform: translateY(-2px);
+      }
+
+      .button.secondary {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        box-shadow: none;
+      }
+
+      .button.ghost {
+        background: transparent;
+        color: var(--ink);
+        box-shadow: none;
+      }
+
+      .review-list {
+        display: grid;
+        gap: 10px;
+        padding: 18px;
+      }
+
+      .review-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .review-item span {
+        color: var(--muted);
+      }
+
+      .review-item strong {
+        text-align: right;
+      }
+
+      .success {
+        padding: 34px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .success strong {
+        display: inline-flex;
+        margin-top: 14px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #eaf4ef;
+        color: var(--green);
+      }
+
+      .site-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        margin-top: 34px;
+        padding: 22px 0 0;
+        border-top: 1px solid rgba(23, 23, 23, 0.09);
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .site-footer a {
+        color: var(--ink);
+        font-weight: 750;
+      }
+
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scan {
+        from {
+          transform: translateX(-3%);
+        }
+        to {
+          transform: translateX(3%);
+        }
+      }
+
+      @keyframes pulseLine {
+        0%, 100% {
+          opacity: 0.68;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 980px) {
+        .stage {
+          grid-template-columns: 1fr;
+        }
+
+        .intro {
+          position: relative;
+          top: auto;
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topbar,
+        .screen-head,
+        .actions,
+        .site-footer {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .service-grid,
+        .form-grid,
+        .metrics,
+        .flow-note {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 2.25rem;
+        }
+
+        .progress {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span data-i18n="brand">Brazil Sourcing Intake</span>
+        </div>
+        <nav class="nav-links" aria-label="Page navigation">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="#serviceGrid" data-i18n="navServices">Services</a>
+        </nav>
+        <nav class="lang" aria-label="Language">
+          <button type="button" data-lang="pt" aria-label="Portuguese Brazil">
+            <span class="flag flag-br" aria-hidden="true"></span>
+            PT-BR
+          </button>
+          <button type="button" data-lang="en" class="active" aria-label="English United States">
+            <span class="flag flag-us" aria-hidden="true"></span>
+            EN
+          </button>
+        </nav>
+      </header>
+
+      <main class="stage">
+        <aside class="intro">
+          <p class="eyebrow" data-i18n="eyebrow">China sourcing desk</p>
+          <h1 data-i18n="headline">Choose one request. Answer only what matters.</h1>
+          <p class="lead" data-i18n="lead">
+            A focused intake for sourcing, inspections, shipping, supplier checks, private label, and factory communication.
+          </p>
+          <div class="metrics">
+            <div class="metric"><strong>6</strong><span data-i18n="metric1">request paths</span></div>
+            <div class="metric"><strong>3</strong><span data-i18n="metric2">focused steps</span></div>
+            <div class="metric"><strong>24h</strong><span data-i18n="metric3">team response</span></div>
+          </div>
+        </aside>
+
+        <section class="workspace">
+          <div class="flow-note">
+            <span data-i18n="flow1">1. Choose service</span>
+            <span data-i18n="flow2">2. Add only relevant details</span>
+            <span data-i18n="flow3">3. Add contact</span>
+            <span data-i18n="flow4">4. Review and send</span>
+          </div>
+          <section class="screen active" data-screen="choose">
+            <div class="screen-head">
+              <div>
+                <p class="eyebrow" data-i18n="chooseKicker">Start here</p>
+                <h2 data-i18n="chooseTitle">What do you need from China?</h2>
+                <p data-i18n="chooseBody">Select one service. The next page changes completely around that request.</p>
+              </div>
+              <div class="progress">
+                <span data-i18n="stepChoose">Step 1 of 4</span>
+                <div class="progress-bar"><i style="--pct: 20%"></i></div>
+              </div>
+            </div>
+            <div class="service-grid" id="serviceGrid"></div>
+          </section>
+
+          <section class="screen" data-screen="details">
+            <div class="screen-head">
+              <div>
+                <p class="eyebrow" id="detailsKicker">Request path</p>
+                <h2 id="detailsTitle">Details</h2>
+                <p id="detailsBody">Only relevant fields appear here.</p>
+              </div>
+              <div class="progress">
+                <span data-i18n="stepDetails">Step 2 of 4</span>
+                <div class="progress-bar"><i style="--pct: 48%"></i></div>
+              </div>
+            </div>
+            <div class="form-panel">
+              <div class="form-grid" id="detailsFields"></div>
+              <div class="actions">
+                <button class="button secondary" type="button" data-action="backChoose" data-i18n="back">Back</button>
+                <button class="button" type="button" data-action="nextContact" data-i18n="continue">Continue</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="contact">
+            <div class="screen-head">
+              <div>
+                <p class="eyebrow" data-i18n="contactKicker">Client contact</p>
+                <h2 data-i18n="contactTitle">Where should the team reply?</h2>
+                <p data-i18n="contactBody">This stays short so the client can finish quickly.</p>
+              </div>
+              <div class="progress">
+                <span data-i18n="stepContact">Step 3 of 4</span>
+                <div class="progress-bar"><i style="--pct: 74%"></i></div>
+              </div>
+            </div>
+            <div class="form-panel">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name" data-i18n="name">Full name</label>
+                  <input id="name" data-field="name" autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="company" data-i18n="company">Company</label>
+                  <input id="company" data-field="company" autocomplete="organization" />
+                </div>
+                <div class="field">
+                  <label for="email" data-i18n="email">Email</label>
+                  <input id="email" data-field="email" type="email" autocomplete="email" />
+                </div>
+                <div class="field">
+                  <label for="whatsapp" data-i18n="whatsapp">WhatsApp</label>
+                  <input id="whatsapp" data-field="whatsapp" autocomplete="tel" />
+                </div>
+                <div class="field">
+                  <label for="country" data-i18n="country">Country</label>
+                  <input id="country" data-field="country" />
+                </div>
+                <div class="field">
+                  <label for="deadline" data-i18n="deadline">Target response deadline</label>
+                  <input id="deadline" data-field="deadline" type="date" />
+                </div>
+              </div>
+              <div class="actions">
+                <button class="button secondary" type="button" data-action="backDetails" data-i18n="back">Back</button>
+                <button class="button" type="button" data-action="nextReview" data-i18n="review">Review</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="review">
+            <div class="screen-head">
+              <div>
+                <p class="eyebrow" data-i18n="reviewKicker">Final check</p>
+                <h2 data-i18n="reviewTitle">Ready for the sourcing team.</h2>
+                <p data-i18n="reviewBody">The live version will save this structure into Google Sheets.</p>
+              </div>
+              <div class="progress">
+                <span data-i18n="stepReview">Step 4 of 4</span>
+                <div class="progress-bar"><i style="--pct: 100%"></i></div>
+              </div>
+            </div>
+            <div class="form-panel">
+              <div class="review-list" id="reviewList"></div>
+              <div class="actions">
+                <button class="button secondary" type="button" data-action="backContact" data-i18n="back">Back</button>
+                <button class="button" type="button" data-action="submit" data-i18n="submit">Submit request</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="success">
+            <div class="success">
+              <p class="eyebrow" data-i18n="successKicker">Request received</p>
+              <h2 data-i18n="successTitle">Your request is packaged for review.</h2>
+              <p data-i18n="successBody">The production version will write this to your Google Sheet and notify the team.</p>
+              <strong id="referenceId">SCN-00000000-0000</strong>
+              <div style="margin-top: 22px">
+                <button class="button secondary" type="button" data-action="restart" data-i18n="newRequest">New request</button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <span data-i18n="footerLine">Brazil Sourcing Intake prepares structured requests for your team.</span>
+        <a href="index.html" data-i18n="footerHome">Back to homepage</a>
+      </footer>
+    </div>
+
+    <script>
+      const copy = {
+        en: {
+          brand: "Brazil Sourcing Intake",
+          navHome: "Home",
+          navServices: "Services",
+          flow1: "1. Choose service",
+          flow2: "2. Add only relevant details",
+          flow3: "3. Add contact",
+          flow4: "4. Review and send",
+          footerLine: "Brazil Sourcing Intake prepares structured requests for your team.",
+          footerHome: "Back to homepage",
+          eyebrow: "China sourcing desk",
+          headline: "Choose one request. Answer only what matters.",
+          lead: "A focused intake for sourcing, inspections, shipping, supplier checks, private label, and factory communication.",
+          metric1: "request paths",
+          metric2: "focused steps",
+          metric3: "team response",
+          chooseKicker: "Start here",
+          chooseTitle: "What do you need from China?",
+          chooseBody: "Select one service. The next page changes completely around that request.",
+          stepChoose: "Step 1 of 4",
+          stepDetails: "Step 2 of 4",
+          stepContact: "Step 3 of 4",
+          stepReview: "Step 4 of 4",
+          contactKicker: "Client contact",
+          contactTitle: "Where should the team reply?",
+          contactBody: "This stays short so the client can finish quickly.",
+          reviewKicker: "Final check",
+          reviewTitle: "Ready for the sourcing team.",
+          reviewBody: "The live version will save this structure into Google Sheets.",
+          successKicker: "Request received",
+          successTitle: "Your request is packaged for review.",
+          successBody: "The production version will write this to your Google Sheet and notify the team.",
+          back: "Back",
+          continue: "Continue",
+          review: "Review",
+          submit: "Submit request",
+          newRequest: "New request",
+          name: "Full name",
+          company: "Company",
+          email: "Email",
+          whatsapp: "WhatsApp",
+          country: "Country",
+          deadline: "Target response deadline",
+          selectedService: "Selected service",
+          notFilled: "Not filled"
+        },
+        pt: {
+          brand: "Entrada Brazil Sourcing",
+          navHome: "In&iacute;cio",
+          navServices: "Servi&ccedil;os",
+          flow1: "1. Escolha o servi&ccedil;o",
+          flow2: "2. Adicione apenas detalhes relevantes",
+          flow3: "3. Adicione contato",
+          flow4: "4. Revise e envie",
+          footerLine: "Entrada Brazil Sourcing prepara pedidos estruturados para sua equipe.",
+          footerHome: "Voltar para homepage",
+          eyebrow: "Mesa de sourcing na China",
+          headline: "Escolha um pedido. Responda apenas o que importa.",
+          lead: "Uma entrada focada para sourcing, inspe&ccedil;&otilde;es, frete, checagem de fornecedores, private label e comunica&ccedil;&atilde;o com f&aacute;brica.",
+          metric1: "tipos de pedido",
+          metric2: "etapas focadas",
+          metric3: "resposta da equipe",
+          chooseKicker: "Comece aqui",
+          chooseTitle: "O que voc&ecirc; precisa da China?",
+          chooseBody: "Selecione um servi&ccedil;o. A pr&oacute;xima p&aacute;gina muda totalmente para esse pedido.",
+          stepChoose: "Etapa 1 de 4",
+          stepDetails: "Etapa 2 de 4",
+          stepContact: "Etapa 3 de 4",
+          stepReview: "Etapa 4 de 4",
+          contactKicker: "Contato do cliente",
+          contactTitle: "Onde a equipe deve responder?",
+          contactBody: "Esta parte fica curta para o cliente finalizar r&aacute;pido.",
+          reviewKicker: "Confer&ecirc;ncia final",
+          reviewTitle: "Pronto para a equipe de sourcing.",
+          reviewBody: "A vers&atilde;o final salvar&aacute; essa estrutura no Google Sheets.",
+          successKicker: "Pedido recebido",
+          successTitle: "Seu pedido foi organizado para revis&atilde;o.",
+          successBody: "A vers&atilde;o de produ&ccedil;&atilde;o enviar&aacute; isso ao Google Sheets e notificar&aacute; a equipe.",
+          back: "Voltar",
+          continue: "Continuar",
+          review: "Revisar",
+          submit: "Enviar pedido",
+          newRequest: "Novo pedido",
+          name: "Nome completo",
+          company: "Empresa",
+          email: "Email",
+          whatsapp: "WhatsApp",
+          country: "Pa&iacute;s",
+          deadline: "Prazo desejado para resposta",
+          selectedService: "Servi&ccedil;o selecionado",
+          notFilled: "N&atilde;o preenchido"
+        }
+      };
+
+      const services = {
+        sourcing: {
+          accent: "#186a4a",
+          en: {
+            number: "01",
+            title: "Product sourcing / RFQ",
+            body: "Find supplier options and pricing for a product.",
+            kicker: "Product sourcing",
+            intro: "This path asks for product media, target quantity, price reference, specs, and hard deal-breakers."
+          },
+          pt: {
+            number: "01",
+            title: "Sourcing de produto / RFQ",
+            body: "Encontrar fornecedores e pre&ccedil;os para um produto.",
+            kicker: "Sourcing de produto",
+            intro: "Este caminho pede m&iacute;dia do produto, quantidade, pre&ccedil;o de refer&ecirc;ncia, especifica&ccedil;&otilde;es e pontos inegoci&aacute;veis."
+          },
+          fields: [
+            ["product", "Product name", "Nome do produto", "text"],
+            ["category", "Product category", "Categoria do produto", "text"],
+            ["quantity", "Quantity required", "Quantidade necess&aacute;ria", "text"],
+            ["price", "Estimated unit price found", "Pre&ccedil;o unit&aacute;rio encontrado", "text"],
+            ["specs", "Product information: size, weight, material", "Informa&ccedil;&otilde;es: tamanho, peso, material", "textarea"],
+            ["dealBreakers", "Deal-breakers: certificates, finish, limits", "Pontos inegoci&aacute;veis: certificados, acabamento, limites", "textarea"],
+            ["media", "Product photos / videos", "Fotos / v&iacute;deos do produto", "upload"]
+          ]
+        },
+        inspection: {
+          accent: "#b5413f",
+          en: {
+            number: "02",
+            title: "Inspection",
+            body: "Inspect a sample, unit, factory, or finished goods.",
+            kicker: "Inspection",
+            intro: "This path focuses on inspection type, pass/fail rules, certificates to verify, and what the inspector must check carefully."
+          },
+          pt: {
+            number: "02",
+            title: "Inspe&ccedil;&atilde;o",
+            body: "Inspecionar amostra, unidade, f&aacute;brica ou mercadoria pronta.",
+            kicker: "Inspe&ccedil;&atilde;o",
+            intro: "Este caminho foca no tipo de inspe&ccedil;&atilde;o, regras de aprova&ccedil;&atilde;o, certificados e pontos cr&iacute;ticos para o inspetor."
+          },
+          fields: [
+            ["inspectionType", "Inspection type", "Tipo de inspe&ccedil;&atilde;o", "inspectionMode"],
+            ["supplier", "Supplier / factory name or URL", "Fornecedor / f&aacute;brica ou URL", "text"],
+            ["product", "Product being inspected", "Produto a ser inspecionado", "text"],
+            ["focus", "Inspection focus points", "Pontos de aten&ccedil;&atilde;o da inspe&ccedil;&atilde;o", "textarea"],
+            ["criteria", "Pass / fail criteria", "Crit&eacute;rios de aprova&ccedil;&atilde;o / reprova&ccedil;&atilde;o", "textarea"],
+            ["certs", "Certificates to verify on-site", "Certificados para verificar no local", "text"]
+          ]
+        },
+        shipping: {
+          accent: "#22577a",
+          en: {
+            number: "03",
+            title: "Shipping",
+            body: "Move FCL, LCL, or sample shipments.",
+            kicker: "Shipping",
+            intro: "This path asks only for freight routing, cargo mode, destination, and handling risks."
+          },
+          pt: {
+            number: "03",
+            title: "Frete",
+            body: "Enviar FCL, LCL ou amostras.",
+            kicker: "Frete",
+            intro: "Este caminho pede apenas rota, tipo de carga, destino e riscos de manuseio."
+          },
+          fields: [
+            ["shippingType", "Shipping mode", "Modalidade de frete", "shippingMode"],
+            ["origin", "Origin city / port", "Cidade / porto de origem", "text"],
+            ["destination", "Destination port / address", "Porto / endere&ccedil;o de destino", "text"],
+            ["incoterms", "Incoterms", "Incoterms", "text"],
+            ["cargo", "Cargo notes: CBM, cartons, fragile, battery", "Carga: CBM, caixas, fr&aacute;gil, bateria", "textarea"]
+          ]
+        },
+        verification: {
+          accent: "#7b3f98",
+          en: {
+            number: "04",
+            title: "Supplier verification",
+            body: "Check whether a supplier is safe to approach.",
+            kicker: "Supplier verification",
+            intro: "This path focuses on supplier identity, platform, risk signals, and what the team should verify."
+          },
+          pt: {
+            number: "04",
+            title: "Verifica&ccedil;&atilde;o de fornecedor",
+            body: "Checar se um fornecedor &eacute; seguro para contato.",
+            kicker: "Verifica&ccedil;&atilde;o de fornecedor",
+            intro: "Este caminho foca na identidade do fornecedor, plataforma, sinais de risco e o que a equipe deve checar."
+          },
+          fields: [
+            ["supplier", "Supplier name", "Nome do fornecedor", "text"],
+            ["url", "Supplier URL", "URL do fornecedor", "text"],
+            ["platform", "Platform found on", "Plataforma onde encontrou", "text"],
+            ["concerns", "Specific concerns", "Preocupa&ccedil;&otilde;es espec&iacute;ficas", "textarea"]
+          ]
+        },
+        customization: {
+          accent: "#d9a441",
+          en: {
+            number: "05",
+            title: "Customization / private label",
+            body: "Logo, color, packaging, material, or feature changes.",
+            kicker: "Private label",
+            intro: "This path gathers brand, customization type, logo/reference files, and factory-ready change details."
+          },
+          pt: {
+            number: "05",
+            title: "Personaliza&ccedil;&atilde;o / private label",
+            body: "Logo, cor, embalagem, material ou nova fun&ccedil;&atilde;o.",
+            kicker: "Private label",
+            intro: "Este caminho coleta marca, tipo de personaliza&ccedil;&atilde;o, arquivos de refer&ecirc;ncia e detalhes para a f&aacute;brica."
+          },
+          fields: [
+            ["brand", "Brand name", "Nome da marca", "text"],
+            ["type", "Customization type", "Tipo de personaliza&ccedil;&atilde;o", "customMode"],
+            ["color", "Pantone / color code", "Pantone / c&oacute;digo de cor", "text"],
+            ["details", "Customization details", "Detalhes da personaliza&ccedil;&atilde;o", "textarea"],
+            ["files", "Logo / packaging / sketch files", "Logo / embalagem / esbo&ccedil;os", "upload"]
+          ]
+        },
+        communication: {
+          accent: "#34383b",
+          en: {
+            number: "06",
+            title: "Factory communication",
+            body: "Send questions or instructions to a factory.",
+            kicker: "Factory communication",
+            intro: "This path collects the factory contact, exact questions, response language, and urgency."
+          },
+          pt: {
+            number: "06",
+            title: "Comunica&ccedil;&atilde;o com f&aacute;brica",
+            body: "Enviar perguntas ou instru&ccedil;&otilde;es para uma f&aacute;brica.",
+            kicker: "Comunica&ccedil;&atilde;o com f&aacute;brica",
+            intro: "Este caminho coleta contato da f&aacute;brica, perguntas exatas, idioma da resposta e urg&ecirc;ncia."
+          },
+          fields: [
+            ["factory", "Factory name / contact", "Nome / contato da f&aacute;brica", "text"],
+            ["questions", "Questions or instructions", "Perguntas ou instru&ccedil;&otilde;es", "textarea"],
+            ["replyLang", "Preferred reply language", "Idioma preferido da resposta", "replyMode"],
+            ["urgency", "Urgency", "Urg&ecirc;ncia", "urgencyMode"]
+          ]
+        }
+      };
+
+      const state = {
+        lang: localStorage.getItem("previewLang") || "en",
+        service: "",
+        values: {}
+      };
+
+      const screens = Array.from(document.querySelectorAll("[data-screen]"));
+      const detailsFields = document.getElementById("detailsFields");
+      const serviceGrid = document.getElementById("serviceGrid");
+      const reviewList = document.getElementById("reviewList");
+
+      function t(key) {
+        return copy[state.lang][key] || key;
+      }
+
+      function html(text) {
+        const span = document.createElement("span");
+        span.innerHTML = text;
+        return span.textContent || text;
+      }
+
+      function show(screenName) {
+        screens.forEach((screen) => screen.classList.toggle("active", screen.dataset.screen === screenName));
+      }
+
+      function setLanguage(lang) {
+        state.lang = lang;
+        localStorage.setItem("previewLang", lang);
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+        document.querySelectorAll("[data-lang]").forEach((button) => {
+          button.classList.toggle("active", button.dataset.lang === lang);
+        });
+        document.querySelectorAll("[data-i18n]").forEach((node) => {
+          node.innerHTML = t(node.dataset.i18n);
+        });
+        renderServices();
+        if (state.service) renderDetails();
+      }
+
+      function renderServices() {
+        serviceGrid.innerHTML = "";
+        Object.entries(services).forEach(([key, service]) => {
+          const item = service[state.lang];
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "service-card";
+          button.style.setProperty("--accent", service.accent);
+          button.innerHTML = `
+            <span class="number">${item.number}</span>
+            <h3>${item.title}</h3>
+            <p>${item.body}</p>
+          `;
+          button.addEventListener("click", () => selectService(key));
+          serviceGrid.appendChild(button);
+        });
+      }
+
+      function selectService(key) {
+        state.service = key;
+        state.values = {};
+        renderDetails();
+        show("details");
+      }
+
+      function renderDetails() {
+        const service = services[state.service];
+        const item = service[state.lang];
+        document.getElementById("detailsKicker").innerHTML = item.kicker;
+        document.getElementById("detailsTitle").innerHTML = item.title;
+        document.getElementById("detailsBody").innerHTML = item.intro;
+        detailsFields.innerHTML = "";
+        service.fields.forEach(([name, enLabel, ptLabel, type]) => {
+          const field = document.createElement("div");
+          field.className = type === "textarea" || type === "upload" ? "field full" : "field";
+          const label = state.lang === "pt" ? ptLabel : enLabel;
+          field.innerHTML = `<label>${label}</label>${control(name, type)}`;
+          detailsFields.appendChild(field);
+        });
+        bindInputs(detailsFields);
+      }
+
+      function control(name, type) {
+        const value = state.values[name] || "";
+        if (type === "textarea") return `<textarea data-field="${name}">${value}</textarea>`;
+        if (type === "upload") return `<label class="upload"><input data-field="${name}" type="file" multiple hidden><span>${state.lang === "pt" ? "Adicionar arquivos de refer&ecirc;ncia" : "Add reference files"}</span></label>`;
+        if (type === "inspectionMode") return segment(name, ["Sample / Unit", "Factory", "Goods"], ["Amostra / unidade", "F&aacute;brica", "Mercadoria"]);
+        if (type === "shippingMode") return segment(name, ["FCL", "LCL", "Sample courier"], ["FCL", "LCL", "Amostra courier"]);
+        if (type === "customMode") return segment(name, ["Logo", "Color", "Packaging", "Material", "New feature"], ["Logo", "Cor", "Embalagem", "Material", "Nova fun&ccedil;&atilde;o"]);
+        if (type === "replyMode") return segment(name, ["English", "Portuguese", "Chinese", "Other"], ["Ingl&ecirc;s", "Portugu&ecirc;s", "Chin&ecirc;s", "Outro"]);
+        if (type === "urgencyMode") return segment(name, ["Normal", "Urgent"], ["Normal", "Urgente"]);
+        return `<input data-field="${name}" value="${String(value).replaceAll('"', "&quot;")}" />`;
+      }
+
+      function segment(name, enOptions, ptOptions) {
+        const options = state.lang === "pt" ? ptOptions : enOptions;
+        return `<div class="segmented" data-segment="${name}">${options.map((option) => `<button type="button" class="${state.values[name] === html(option) ? "active" : ""}" data-value="${html(option)}">${option}</button>`).join("")}</div>`;
+      }
+
+      function bindInputs(root) {
+        root.querySelectorAll("[data-field]").forEach((input) => {
+          input.addEventListener("input", (event) => {
+            if (event.target.type === "file") {
+              state.values[event.target.dataset.field] = Array.from(event.target.files).map((file) => file.name).join(", ");
+              event.target.closest(".upload").querySelector("span").textContent = state.values[event.target.dataset.field];
+            } else {
+              state.values[event.target.dataset.field] = event.target.value;
+            }
+          });
+        });
+        root.querySelectorAll("[data-segment] button").forEach((button) => {
+          button.addEventListener("click", () => {
+            state.values[button.closest("[data-segment]").dataset.segment] = button.dataset.value;
+            renderDetails();
+          });
+        });
+      }
+
+      function bindContact() {
+        document.querySelectorAll("#contact [data-field], [data-screen='contact'] [data-field]").forEach((input) => {
+          input.addEventListener("input", (event) => {
+            state.values[event.target.dataset.field] = event.target.value;
+          });
+        });
+      }
+
+      function renderReview() {
+        const service = services[state.service][state.lang];
+        const rows = [[t("selectedService"), service.title]];
+        Object.entries(state.values).forEach(([key, value]) => {
+          if (value) rows.push([labelFor(key), value]);
+        });
+        reviewList.innerHTML = rows
+          .map(([label, value]) => `<div class="review-item"><span>${label}</span><strong>${value || t("notFilled")}</strong></div>`)
+          .join("");
+      }
+
+      function labelFor(key) {
+        const current = services[state.service];
+        const field = current.fields.find(([name]) => name === key);
+        if (field) return state.lang === "pt" ? field[2] : field[1];
+        return copy[state.lang][key] || key;
+      }
+
+      function submit() {
+        const now = new Date();
+        const stamp = now.toISOString().slice(0, 10).replaceAll("-", "");
+        const random = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById("referenceId").textContent = `SCN-${stamp}-${random}`;
+        show("success");
+      }
+
+      document.querySelectorAll("[data-lang]").forEach((button) => {
+        button.addEventListener("click", () => setLanguage(button.dataset.lang));
+      });
+
+      document.querySelectorAll("[data-action]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const action = button.dataset.action;
+          if (action === "backChoose") show("choose");
+          if (action === "nextContact") show("contact");
+          if (action === "backDetails") show("details");
+          if (action === "nextReview") {
+            renderReview();
+            show("review");
+          }
+          if (action === "backContact") show("contact");
+          if (action === "submit") submit();
+          if (action === "restart") {
+            state.service = "";
+            state.values = {};
+            show("choose");
+          }
+        });
+      });
+
+      bindContact();
+      setLanguage(state.lang);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brazil Sourcing Portal Preview</title>
+    <style>
+      :root {
+        --paper: #f7f4ee;
+        --paper-2: #ebe5d8;
+        --ink: #161716;
+        --ink-2: #30342f;
+        --muted: #6d716a;
+        --line: #d6d0c3;
+        --panel: #ffffff;
+        --green: #176b4d;
+        --blue: #255a74;
+        --yellow: #d7a33d;
+        --red: #ae4540;
+        --shadow: 0 18px 46px rgba(22, 23, 22, 0.12);
+        --display: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", Helvetica, Arial, sans-serif;
+        --text: "Aptos", "Segoe UI Variable Text", "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background:
+          linear-gradient(90deg, rgba(22, 23, 22, 0.045) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(22, 23, 22, 0.035) 1px, transparent 1px),
+          var(--paper);
+        background-size: 40px 40px;
+        font-family: var(--text);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid rgba(22, 23, 22, 0.09);
+        background: rgba(247, 244, 238, 0.88);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 18px;
+        align-items: center;
+        min-height: 72px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+      }
+
+      .mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3px;
+        padding: 4px;
+        border: 1px solid var(--ink);
+        background: var(--panel);
+      }
+
+      .mark span {
+        background: var(--ink);
+      }
+
+      .mark span:nth-child(2) {
+        background: var(--green);
+      }
+
+      .mark span:nth-child(3) {
+        background: var(--yellow);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .nav-links a {
+        border-radius: 8px;
+        padding: 9px 11px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .nav-links a:hover {
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: end;
+        align-items: center;
+      }
+
+      .lang {
+        display: flex;
+        gap: 6px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .lang button {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 0;
+        border-radius: 999px;
+        padding: 7px 10px;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.86rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .lang button.active {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .flag {
+        position: relative;
+        width: 22px;
+        height: 15px;
+        overflow: hidden;
+        border-radius: 2px;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+      }
+
+      .flag-us {
+        background: repeating-linear-gradient(to bottom, #b22234 0 1.15px, #fff 1.15px 2.3px);
+      }
+
+      .flag-us::before {
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 9px;
+        height: 8px;
+        content: "";
+        background: #3c3b6e;
+      }
+
+      .flag-br {
+        background: #009b3a;
+      }
+
+      .flag-br::before {
+        position: absolute;
+        inset: 3px 4px;
+        content: "";
+        background: #ffdf00;
+        transform: rotate(45deg);
+      }
+
+      .flag-br::after {
+        position: absolute;
+        inset: 4px 8px;
+        content: "";
+        border-radius: 999px;
+        background: #002776;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 8px;
+        padding: 0 16px;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 850;
+        box-shadow: var(--shadow);
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      }
+
+      .button:hover {
+        box-shadow: 0 24px 56px rgba(22, 23, 22, 0.16);
+        transform: translateY(-2px);
+      }
+
+      .button.secondary {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        box-shadow: none;
+      }
+
+      .hero {
+        display: grid;
+        min-height: calc(100vh - 72px);
+        grid-template-columns: 1fr 1fr;
+        gap: 38px;
+        align-items: center;
+        padding: 34px 0 46px;
+      }
+
+      .hero-copy {
+        animation: reveal 520ms ease both;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--green);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        letter-spacing: 0;
+      }
+
+      h1 {
+        max-width: 780px;
+        margin: 0 0 18px;
+        font-size: 3.65rem;
+        line-height: 1.02;
+      }
+
+      .lead {
+        max-width: 620px;
+        margin: 0;
+        color: var(--ink-2);
+        font-size: 1.08rem;
+        line-height: 1.68;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .hero-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      .strip-item {
+        min-height: 78px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.82);
+      }
+
+      .strip-item strong {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 1.2rem;
+      }
+
+      .strip-item span {
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.35;
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 635px;
+        overflow: hidden;
+        border-radius: 8px;
+        background:
+          linear-gradient(rgba(22, 23, 22, 0.36), rgba(22, 23, 22, 0.62)),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23202327'/%3E%3Cpath d='M92 662h1016v44H92zM158 555h856v35H158zM112 455h978v32H112z' fill='%23d7a33d' fill-opacity='.38'/%3E%3Cpath d='M150 190h275v185H150zM480 142h390v234H480zM906 244h158v132H906z' fill='%23f7f4ee' fill-opacity='.18'/%3E%3Cpath d='M92 706h1016v52H92z' fill='%23176b4d' fill-opacity='.56'/%3E%3Cpath d='M184 623h184M432 623h184M680 623h184M928 623h118' stroke='%23fff' stroke-opacity='.46' stroke-width='10'/%3E%3Cpath d='M744 296l112 62-112 62-112-62z' fill='%23fff' fill-opacity='.15'/%3E%3Ccircle cx='760' cy='526' r='150' fill='%23fff' fill-opacity='.06'/%3E%3C/svg%3E");
+        background-position: center;
+        background-size: cover;
+        box-shadow: var(--shadow);
+        animation: reveal 520ms ease 110ms both;
+      }
+
+      .signal-panel {
+        position: absolute;
+        right: 22px;
+        bottom: 22px;
+        width: min(360px, calc(100% - 44px));
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: var(--shadow);
+      }
+
+      .signal-panel h3 {
+        margin: 0 0 12px;
+      }
+
+      .signal-row {
+        display: grid;
+        grid-template-columns: 12px 1fr auto;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 99px;
+        background: var(--green);
+      }
+
+      .dot.yellow {
+        background: var(--yellow);
+      }
+
+      .dot.blue {
+        background: var(--blue);
+      }
+
+      .signal-row span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .section.alt {
+        background: rgba(255, 255, 255, 0.52);
+        border-block: 1px solid rgba(22, 23, 22, 0.08);
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: end;
+        margin-bottom: 26px;
+      }
+
+      .section-head h2 {
+        max-width: 620px;
+        margin: 0;
+        font-size: 2.25rem;
+        line-height: 1.1;
+      }
+
+      .section-head p {
+        max-width: 420px;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .service-card {
+        position: relative;
+        min-height: 174px;
+        overflow: hidden;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        box-shadow: 0 10px 28px rgba(22, 23, 22, 0.06);
+        transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .service-card::before {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 5px;
+        content: "";
+        background: var(--accent);
+        transform: scaleY(0.3);
+        transform-origin: bottom;
+        transition: transform 180ms ease;
+      }
+
+      .service-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 20px 44px rgba(22, 23, 22, 0.12);
+        transform: translateY(-3px);
+      }
+
+      .service-card:hover::before {
+        transform: scaleY(1);
+      }
+
+      .service-card small {
+        color: var(--muted);
+        font-weight: 900;
+      }
+
+      .service-card h3 {
+        margin: 18px 0 8px;
+        font-size: 1.12rem;
+      }
+
+      .service-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.48;
+      }
+
+      .process {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .process-step {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .process-step strong {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 8px;
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .process-step h3 {
+        margin: 0 0 8px;
+      }
+
+      .process-step p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .cta-band {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: center;
+        padding: 26px;
+        border-radius: 8px;
+        background: var(--ink);
+        color: #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .cta-band h2 {
+        max-width: 660px;
+        margin: 0;
+        font-size: 2rem;
+      }
+
+      .cta-band p {
+        margin: 8px 0 0;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .site-footer {
+        padding: 32px 0;
+        border-top: 1px solid rgba(22, 23, 22, 0.09);
+      }
+
+      .footer-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 980px) {
+        .nav {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links,
+        .nav-actions {
+          justify-content: start;
+        }
+
+        .hero,
+        .service-grid,
+        .process,
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-visual {
+          min-height: 420px;
+        }
+
+        .section-head,
+        .cta-band {
+          align-items: start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero-strip {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 2.45rem;
+        }
+
+        .section-head h2 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="#top">
+          <span class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span data-i18n="brand">Brazil Sourcing Intake</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#services" data-i18n="navServices">Services</a>
+          <a href="#process" data-i18n="navProcess">Process</a>
+          <a href="#trust" data-i18n="navTrust">Trust</a>
+        </nav>
+        <div class="nav-actions">
+          <nav class="lang" aria-label="Language">
+            <button type="button" data-lang="pt"><span class="flag flag-br"></span>PT-BR</button>
+            <button type="button" data-lang="en" class="active"><span class="flag flag-us"></span>EN</button>
+          </nav>
+          <a class="button" href="request.html" data-i18n="navCta">Start request</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="container hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">China sourcing command desk</p>
+          <h1 data-i18n="title">A premium intake portal for sourcing work in China.</h1>
+          <p class="lead" data-i18n="body">
+            Clients choose one request type first, then answer only the fields that matter. Your team gets a clean,
+            structured handoff for sourcing, inspection, freight, supplier checks, private label, and factory communication.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="request.html" data-i18n="primary">Open request flow</a>
+            <a class="button secondary" href="#services" data-i18n="secondary">View services</a>
+          </div>
+          <div class="hero-strip">
+            <div class="strip-item"><strong>6</strong><span data-i18n="metric1">focused request paths</span></div>
+            <div class="strip-item"><strong>24h</strong><span data-i18n="metric2">team response target</span></div>
+            <div class="strip-item"><strong>1</strong><span data-i18n="metric3">Google Sheets handoff</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="signal-panel">
+            <h3 data-i18n="panelTitle">Live request desk</h3>
+            <div class="signal-row"><i class="dot"></i><span data-i18n="panel1">Product sourcing</span><strong>RFQ</strong></div>
+            <div class="signal-row"><i class="dot yellow"></i><span data-i18n="panel2">Factory inspection</span><strong>QA</strong></div>
+            <div class="signal-row"><i class="dot blue"></i><span data-i18n="panel3">Sample shipping</span><strong>LCL</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="services">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="servicesKicker">Service paths</p>
+              <h2 data-i18n="servicesTitle">Each request opens the right questions only.</h2>
+            </div>
+            <p data-i18n="servicesBody">
+              The intake does not mix shipping, sourcing, inspection, and private label into one heavy form.
+            </p>
+          </div>
+          <div class="service-grid">
+            <article class="service-card" style="--accent: var(--green)"><small>01</small><h3 data-i18n="s1">Product sourcing / RFQ</h3><p data-i18n="s1b">Product media, quantity, price target, technical specs, certificates, and deal-breakers.</p></article>
+            <article class="service-card" style="--accent: var(--red)"><small>02</small><h3 data-i18n="s2">Inspection</h3><p data-i18n="s2b">Sample, unit, factory, or goods inspection with pass/fail focus points.</p></article>
+            <article class="service-card" style="--accent: var(--blue)"><small>03</small><h3 data-i18n="s3">Shipping</h3><p data-i18n="s3b">FCL, LCL, or sample courier details with route and cargo handling notes.</p></article>
+            <article class="service-card" style="--accent: #7b3f98"><small>04</small><h3 data-i18n="s4">Supplier verification</h3><p data-i18n="s4b">Supplier URL, platform, risk concerns, and verification priorities.</p></article>
+            <article class="service-card" style="--accent: var(--yellow)"><small>05</small><h3 data-i18n="s5">Private label</h3><p data-i18n="s5b">Logo, color, packaging, material, and feature customization requests.</p></article>
+            <article class="service-card" style="--accent: var(--ink)"><small>06</small><h3 data-i18n="s6">Factory communication</h3><p data-i18n="s6b">Questions, instructions, response language, and urgency for factory contact.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="process">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="processKicker">How it works</p>
+              <h2 data-i18n="processTitle">Easy for the client, structured for the team.</h2>
+            </div>
+          </div>
+          <div class="process">
+            <article class="process-step"><strong>1</strong><div><h3 data-i18n="p1">Choose the request</h3><p data-i18n="p1b">The client starts with one clear service path.</p></div></article>
+            <article class="process-step"><strong>2</strong><div><h3 data-i18n="p2">Answer focused fields</h3><p data-i18n="p2b">Only relevant questions appear for that service.</p></div></article>
+            <article class="process-step"><strong>3</strong><div><h3 data-i18n="p3">Send to the team</h3><p data-i18n="p3b">The request becomes a clean Google Sheets handoff.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="trust">
+        <div class="container cta-band">
+          <div>
+            <h2 data-i18n="ctaTitle">Ready for a cleaner sourcing intake?</h2>
+            <p data-i18n="ctaBody">Open the request flow and choose a service path to see the focused experience.</p>
+          </div>
+          <a class="button secondary" href="request.html" data-i18n="ctaButton">Start request</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span data-i18n="brand">Brazil Sourcing Intake</span>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#services" data-i18n="navServices">Services</a>
+          <a href="#process" data-i18n="navProcess">Process</a>
+          <a href="request.html" data-i18n="navCta">Start request</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      const copy = {
+        en: {
+          brand: "Brazil Sourcing Intake",
+          navServices: "Services",
+          navProcess: "Process",
+          navTrust: "Trust",
+          navCta: "Start request",
+          eyebrow: "China sourcing command desk",
+          title: "A premium intake portal for sourcing work in China.",
+          body: "Clients choose one request type first, then answer only the fields that matter. Your team gets a clean, structured handoff for sourcing, inspection, freight, supplier checks, private label, and factory communication.",
+          primary: "Open request flow",
+          secondary: "View services",
+          metric1: "focused request paths",
+          metric2: "team response target",
+          metric3: "Google Sheets handoff",
+          panelTitle: "Live request desk",
+          panel1: "Product sourcing",
+          panel2: "Factory inspection",
+          panel3: "Sample shipping",
+          servicesKicker: "Service paths",
+          servicesTitle: "Each request opens the right questions only.",
+          servicesBody: "The intake does not mix shipping, sourcing, inspection, and private label into one heavy form.",
+          s1: "Product sourcing / RFQ",
+          s1b: "Product media, quantity, price target, technical specs, certificates, and deal-breakers.",
+          s2: "Inspection",
+          s2b: "Sample, unit, factory, or goods inspection with pass/fail focus points.",
+          s3: "Shipping",
+          s3b: "FCL, LCL, or sample courier details with route and cargo handling notes.",
+          s4: "Supplier verification",
+          s4b: "Supplier URL, platform, risk concerns, and verification priorities.",
+          s5: "Private label",
+          s5b: "Logo, color, packaging, material, and feature customization requests.",
+          s6: "Factory communication",
+          s6b: "Questions, instructions, response language, and urgency for factory contact.",
+          processKicker: "How it works",
+          processTitle: "Easy for the client, structured for the team.",
+          p1: "Choose the request",
+          p1b: "The client starts with one clear service path.",
+          p2: "Answer focused fields",
+          p2b: "Only relevant questions appear for that service.",
+          p3: "Send to the team",
+          p3b: "The request becomes a clean Google Sheets handoff.",
+          ctaTitle: "Ready for a cleaner sourcing intake?",
+          ctaBody: "Open the request flow and choose a service path to see the focused experience.",
+          ctaButton: "Start request"
+        },
+        pt: {
+          brand: "Entrada Brazil Sourcing",
+          navServices: "Servi&ccedil;os",
+          navProcess: "Processo",
+          navTrust: "Confian&ccedil;a",
+          navCta: "Iniciar pedido",
+          eyebrow: "Mesa de sourcing na China",
+          title: "Um portal premium para trabalhos de sourcing na China.",
+          body: "O cliente escolhe primeiro um tipo de pedido e responde apenas os campos que importam. Sua equipe recebe um repasse limpo e estruturado para sourcing, inspe&ccedil;&atilde;o, frete, checagem de fornecedor, private label e comunica&ccedil;&atilde;o com f&aacute;brica.",
+          primary: "Abrir fluxo de pedido",
+          secondary: "Ver servi&ccedil;os",
+          metric1: "caminhos focados",
+          metric2: "meta de resposta da equipe",
+          metric3: "repasse para Google Sheets",
+          panelTitle: "Mesa de pedidos",
+          panel1: "Sourcing de produto",
+          panel2: "Inspe&ccedil;&atilde;o de f&aacute;brica",
+          panel3: "Envio de amostra",
+          servicesKicker: "Caminhos de servi&ccedil;o",
+          servicesTitle: "Cada pedido abre apenas as perguntas certas.",
+          servicesBody: "O fluxo n&atilde;o mistura frete, sourcing, inspe&ccedil;&atilde;o e private label em um formul&aacute;rio pesado.",
+          s1: "Sourcing de produto / RFQ",
+          s1b: "M&iacute;dia do produto, quantidade, pre&ccedil;o alvo, specs, certificados e pontos inegoci&aacute;veis.",
+          s2: "Inspe&ccedil;&atilde;o",
+          s2b: "Amostra, unidade, f&aacute;brica ou mercadoria com pontos de aprova&ccedil;&atilde;o e reprova&ccedil;&atilde;o.",
+          s3: "Frete",
+          s3b: "FCL, LCL ou amostra courier com rota e observa&ccedil;&otilde;es da carga.",
+          s4: "Verifica&ccedil;&atilde;o de fornecedor",
+          s4b: "URL, plataforma, riscos percebidos e prioridades de verifica&ccedil;&atilde;o.",
+          s5: "Private label",
+          s5b: "Logo, cor, embalagem, material e altera&ccedil;&otilde;es de produto.",
+          s6: "Comunica&ccedil;&atilde;o com f&aacute;brica",
+          s6b: "Perguntas, instru&ccedil;&otilde;es, idioma da resposta e urg&ecirc;ncia.",
+          processKicker: "Como funciona",
+          processTitle: "F&aacute;cil para o cliente, estruturado para a equipe.",
+          p1: "Escolher o pedido",
+          p1b: "O cliente come&ccedil;a por um caminho claro.",
+          p2: "Responder campos focados",
+          p2b: "Aparecem apenas perguntas relevantes para o servi&ccedil;o.",
+          p3: "Enviar para a equipe",
+          p3b: "O pedido vira um repasse limpo para Google Sheets.",
+          ctaTitle: "Pronto para uma entrada de sourcing mais limpa?",
+          ctaBody: "Abra o fluxo e escolha um caminho de servi&ccedil;o para ver a experi&ecirc;ncia focada.",
+          ctaButton: "Iniciar pedido"
+        }
+      };
+
+      function setLanguage(lang) {
+        localStorage.setItem("previewLang", lang);
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+        document.querySelectorAll("[data-lang]").forEach((button) => {
+          button.classList.toggle("active", button.dataset.lang === lang);
+        });
+        document.querySelectorAll("[data-i18n]").forEach((node) => {
+          node.innerHTML = copy[lang][node.dataset.i18n];
+        });
+      }
+
+      document.querySelectorAll("[data-lang]").forEach((button) => {
+        button.addEventListener("click", () => setLanguage(button.dataset.lang));
+      });
+
+      setLanguage(localStorage.getItem("previewLang") || "en");
+    </script>
+  </body>
+</html>
